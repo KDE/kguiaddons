@@ -9,6 +9,7 @@
 
 #include "ksystemclipboard.h"
 
+#include <QMutexLocker>
 #include <memory>
 
 class DataControlDevice;
@@ -34,6 +35,7 @@ private:
     std::unique_ptr<ClipboardThread> m_thread;
     std::unique_ptr<DataControlDeviceManager> m_manager;
     std::unique_ptr<DataControlDevice> m_device;
+    mutable QMutexLocker<QRecursiveMutex> m_mainThreadReadingLock;
 };
 
 #endif
