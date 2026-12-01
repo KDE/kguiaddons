@@ -576,6 +576,7 @@ public:
 WaylandClipboard::WaylandClipboard(QObject *parent)
     : KSystemClipboard(parent)
     , m_manager(new DataControlDeviceManager)
+    , m_mainThreadReadingLock(nullptr)
 {
     connect(m_manager.get(), &DataControlDeviceManager::activeChanged, this, [this]() {
         if (m_manager->isActive()) {
@@ -625,6 +626,9 @@ WaylandClipboard::WaylandClipboard(QObject *parent)
 
 WaylandClipboard::~WaylandClipboard()
 {
+    if (m_mainThreadReadingLock.isLocked()) {
+        m_mainThreadReadingLock.unlock();
+    }
     if (m_thread && m_thread->isRunning()) {
         m_thread->requestInterruption();
         m_thread->syncQueue();
@@ -687,9 +691,12 @@ const QMimeData *WaylandClipboard::mimeData(QClipboard::Mode mode) const
 
     // WaylandClipboard owns the mimedata, but the caller can read it until the next event loop runs.
     auto lockWithUnlockLater = [this]() {
-        s_clipboardLock.lock();
-        QTimer::singleShot(0, this, [] {
-            s_clipboardLock.unlock();
+        if (m_mainThreadReadingLock.isLocked()) {
+            return;
+        }
+        m_mainThreadReadingLock = QMutexLocker(&s_clipboardLock);
+        QTimer::singleShot(0, this, [this] {
+            m_mainThreadReadingLock.unlock();
         });
     };
 
