@@ -569,7 +569,7 @@ void KKeySequenceRecorder::startRecording()
 {
     d->m_previousKeySequence = d->m_currentKeySequence;
 
-    KKeySequenceRecorderGlobal::self()->sequenceRecordingStarted();
+    Q_EMIT KKeySequenceRecorderGlobal::self()->sequenceRecordingStarted();
     connect(KKeySequenceRecorderGlobal::self(),
             &KKeySequenceRecorderGlobal::sequenceRecordingStarted,
             this,
