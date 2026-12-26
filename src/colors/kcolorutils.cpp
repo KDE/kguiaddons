@@ -5,9 +5,9 @@
 
     SPDX-License-Identifier: LGPL-2.0-or-later
 */
+#include "kcolorutils.h"
 #include "kcolorspaces_p.h"
 #include "kguiaddons_colorhelpers_p.h"
-#include <kcolorutils.h>
 
 #include <QColor>
 #include <QImage>

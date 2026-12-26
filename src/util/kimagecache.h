@@ -18,7 +18,7 @@
 #endif
 #endif
 
-#include <klocalimagecacheimpl.h>
+#include "klocalimagecacheimpl.h"
 #include <kshareddatacache.h>
 
 #include <QImage>

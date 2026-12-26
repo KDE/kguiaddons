@@ -8,7 +8,7 @@
 #ifndef KMODIFIERKEYINFOPROVIDERWAYLAND_H
 #define KMODIFIERKEYINFOPROVIDERWAYLAND_H
 
-#include <kmodifierkeyinfoprovider_p.h>
+#include "kmodifierkeyinfoprovider_p.h"
 
 class KeyState;
 
