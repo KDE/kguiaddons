@@ -244,7 +244,7 @@ QVariant DataControlOffer::retrieveData(const QString &mimeType, QMetaType type)
             close(pipeFds[0]);
 
             if (mimeType == applicationQtXImageLiteral()) {
-                QImage img = QImage::fromData(data, mime.mid(mime.indexOf(QLatin1Char('/')) + 1).toLatin1().toUpper().data());
+                QImage img = QImage::fromData(data);
                 if (!img.isNull()) {
                     m_data.insert(mimeType, img);
                     return img;
